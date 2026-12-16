@@ -1,6 +1,6 @@
-# IONFALL
+# GHOST BATTLE
 
-A fast sci-fi arena shooter for **Android, Windows, Linux and the web**. Fight bots on your own,
+A premium tactical arena battle game for **Android, Windows, Linux and the web**. Fight bots on your own,
 or play with friends over the local network or the internet. Phones and PCs play in the same match.
 
 **▶ [Play in your browser](https://lunavael-studios.github.io/IONFALL/play/)** (single player, no install) ·
@@ -102,7 +102,7 @@ tracked in the [issues](https://github.com/Lunavael-Studios/IONFALL/issues). The
 
 ## Building from source
 
-IONFALL is made with **Godot 4.7.2-stable** in GDScript. Open the project only with that exact
+GHOST BATTLE is built with **Godot 4.7.2-stable** in GDScript. Open the project only with that exact
 version (see [docs/toolchain.md](docs/toolchain.md) for pinned versions and export commands).
 Large binary assets are stored with Git LFS, so install it before cloning:
 
