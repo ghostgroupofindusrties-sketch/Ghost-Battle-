@@ -1,9 +1,9 @@
 extends Node3D
-## Main-menu backdrop: Meridian Station (baked lighting) under a slow
+## Ghost Battle main-menu backdrop: Meridian Station (baked lighting) under a slow
 ## orbiting camera, with a few characters running laps. Presentation only.
 
 const RUNNERS := 4
-const COLORS := [Color(0.31, 0.89, 1.0), Color(1.0, 0.6, 0.24), Color(0.36, 0.95, 0.63), Color(0.85, 0.5, 1.0)]
+const COLORS := [Color(0.89, 0.23, 0.18), Color(0.82, 0.62, 0.22), Color(0.58, 0.65, 0.38), Color(0.62, 0.64, 0.59)]
 
 var _camera := Camera3D.new()
 var _runners: Array[PlayerVisual] = []

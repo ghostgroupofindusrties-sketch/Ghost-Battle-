@@ -9,19 +9,19 @@ extends Node
 ## "HudPanel".
 
 # --- Palette ---
-const BG := Color("070b12")
-const PANEL := Color(0.04, 0.07, 0.11, 0.9)
-const PANEL_LIGHT := Color(0.08, 0.12, 0.18, 0.92)
-const LINE := Color(0.31, 0.89, 1.0, 0.22)
-const ACCENT := Color("4fe3ff")
-const ACCENT_DEEP := Color("1b8fb0")
-const WARN := Color("ff9a3c")
-const DANGER := Color("ff4d5e")
-const GOOD := Color("5cf2a0")
-const TEXT := Color("e6f1fa")
-const TEXT_DIM := Color("8aa0b4")
-const SHIELD := Color("4fe3ff")
-const HEALTH := Color("f2f6fa")
+const BG := Color("090b0b")
+const PANEL := Color(0.055, 0.07, 0.065, 0.94)
+const PANEL_LIGHT := Color(0.105, 0.12, 0.095, 0.96)
+const LINE := Color(0.82, 0.78, 0.62, 0.24)
+const ACCENT := Color("e33b2f")
+const ACCENT_DEEP := Color("8e241e")
+const WARN := Color("d6a33a")
+const DANGER := Color("ff5548")
+const GOOD := Color("a4b36a")
+const TEXT := Color("f1eee5")
+const TEXT_DIM := Color("a2a69a")
+const SHIELD := Color("d6a33a")
+const HEALTH := Color("f1eee5")
 
 const SKEW := 0.18  ## parallelogram slant of buttons and tabs
 
@@ -201,8 +201,8 @@ func build() -> Theme:
 	t.set_font_size("font_size", "DimLabel", 17)
 
 	# Buttons: skewed dark plates; hover lights the edge, press fills.
-	var normal := box(Color(0.06, 0.1, 0.15, 0.85), Color(ACCENT, 0.18), 1, SKEW, 22, 10)
-	var hover := box(Color(0.09, 0.17, 0.24, 0.95), Color(ACCENT, 0.85), 1, SKEW, 22, 10)
+	var normal := box(Color(0.055, 0.07, 0.065, 0.94), Color(ACCENT, 0.18), 1, SKEW, 22, 10)
+	var hover := box(Color(0.14, 0.16, 0.13, 0.96), Color(ACCENT, 0.85), 1, SKEW, 22, 10)
 	hover.border_width_left = 4
 	var pressed := box(Color(ACCENT, 0.3), ACCENT, 1, SKEW, 22, 10)
 	var disabled := box(Color(0.05, 0.07, 0.1, 0.5), Color(1, 1, 1, 0.06), 1, SKEW, 22, 10)
@@ -224,7 +224,7 @@ func build() -> Theme:
 		t.set_color("font_disabled_color", type, Color(TEXT_DIM, 0.5))
 	_variation(t, "PrimaryButton", "Button")
 	t.set_stylebox("normal", "PrimaryButton", box(Color(ACCENT, 0.9), ACCENT, 1, SKEW, 26, 12))
-	var p_hover := box(Color(0.55, 0.95, 1.0), Color.WHITE, 1, SKEW, 26, 12)
+	var p_hover := box(Color(1.0, 0.55, 0.42), Color.WHITE, 1, SKEW, 26, 12)
 	t.set_stylebox("hover", "PrimaryButton", p_hover)
 	t.set_stylebox("pressed", "PrimaryButton", box(Color(ACCENT_DEEP), ACCENT, 1, SKEW, 26, 12))
 	t.set_stylebox("hover_pressed", "PrimaryButton", box(Color(ACCENT_DEEP), ACCENT, 1, SKEW, 26, 12))
@@ -237,10 +237,10 @@ func build() -> Theme:
 	t.set_font_size("font_size", "PrimaryButton", 28)
 	# Chips: option toggles (mode, duration); the chosen one is filled.
 	_variation(t, "ChipButton", "Button")
-	var chip := box(Color(0.05, 0.09, 0.14, 0.85), Color(ACCENT, 0.2), 1, SKEW, 16, 6)
+	var chip := box(Color(0.075, 0.085, 0.07, 0.94), Color(ACCENT, 0.2), 1, SKEW, 16, 6)
 	var chip_on := box(Color(ACCENT, 0.92), ACCENT, 1, SKEW, 16, 6)
 	t.set_stylebox("normal", "ChipButton", chip)
-	t.set_stylebox("hover", "ChipButton", box(Color(0.09, 0.17, 0.24, 0.95), Color(ACCENT, 0.8), 1, SKEW, 16, 6))
+	t.set_stylebox("hover", "ChipButton", box(Color(0.14, 0.16, 0.13, 0.96), Color(ACCENT, 0.8), 1, SKEW, 16, 6))
 	t.set_stylebox("pressed", "ChipButton", chip_on)
 	t.set_stylebox("hover_pressed", "ChipButton", chip_on)
 	t.set_stylebox("focus", "ChipButton", box(Color.TRANSPARENT, Color.WHITE, 2, SKEW, 16, 6))
@@ -261,7 +261,7 @@ func build() -> Theme:
 	t.set_stylebox("panel", "HudPanel", hud)
 
 	# Line edit
-	var edit := box(Color(0.02, 0.04, 0.07, 0.8), Color(ACCENT, 0.25), 1, 0.0, 14, 8)
+	var edit := box(Color(0.025, 0.035, 0.03, 0.9), Color(ACCENT, 0.25), 1, 0.0, 14, 8)
 	edit.border_width_bottom = 2
 	var edit_focus := edit.duplicate() as StyleBoxFlat
 	edit_focus.border_color = ACCENT
@@ -277,9 +277,9 @@ func build() -> Theme:
 
 	# Tabs
 	var tab := box(Color(0.05, 0.08, 0.12, 0.8), Color(ACCENT, 0.12), 1, SKEW, 20, 8)
-	var tab_sel := box(Color(0.1, 0.18, 0.26, 0.95), ACCENT, 0, SKEW, 20, 8)
+	var tab_sel := box(Color(0.15, 0.17, 0.14, 0.96), ACCENT, 0, SKEW, 20, 8)
 	tab_sel.border_width_bottom = 3
-	var tab_hover := box(Color(0.08, 0.14, 0.2, 0.9), Color(ACCENT, 0.5), 1, SKEW, 20, 8)
+	var tab_hover := box(Color(0.12, 0.14, 0.11, 0.94), Color(ACCENT, 0.5), 1, SKEW, 20, 8)
 	t.set_stylebox("tab_unselected", "TabContainer", tab)
 	t.set_stylebox("tab_selected", "TabContainer", tab_sel)
 	t.set_stylebox("tab_hovered", "TabContainer", tab_hover)
@@ -321,7 +321,7 @@ func build() -> Theme:
 	t.set_font("font", "PopupMenu", font_display)
 	t.set_font_size("font_size", "PopupMenu", 22)
 	t.set_color("font_hover_color", "PopupMenu", Color.WHITE)
-	t.set_stylebox("panel", "ItemList", box(Color(0.02, 0.04, 0.07, 0.6), Color(ACCENT, 0.15), 1, 0.0, 6, 6))
+	t.set_stylebox("panel", "ItemList", box(Color(0.025, 0.035, 0.03, 0.72), Color(ACCENT, 0.15), 1, 0.0, 6, 6))
 	t.set_stylebox("selected", "ItemList", box(Color(ACCENT, 0.25)))
 	t.set_stylebox("selected_focus", "ItemList", box(Color(ACCENT, 0.35)))
 	t.set_stylebox("hovered", "ItemList", box(Color(ACCENT, 0.12)))

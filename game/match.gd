@@ -150,7 +150,9 @@ func _ready() -> void:
 	if not Platform.user_args.has("--no-warmup"):  # dev: cold-start comparison
 		_warm_up()
 	else:
-		LoadingCover.take(self, config).queue_free()
+		var cover := LoadingCover.take(self, config)
+		await cover.wait_for_intro()
+		cover.queue_free()
 		MatchPreload.release()
 	get_tree().root.get_window().focus_exited.connect(_on_focus_lost)
 	Diagnostics.net_info = _net_info
@@ -384,6 +386,7 @@ func _warm_up() -> void:
 	warm.progress.connect(cover.set_progress)
 	warm.slow.connect(cover.show_slow_note)
 	warm.finished.connect(func() -> void:
+		await cover.wait_for_intro()
 		_warming = false
 		_kill_feed.clear()
 		Diagnostics.hitch_log = true  # frames over 50 ms, with their section times (capped per session)

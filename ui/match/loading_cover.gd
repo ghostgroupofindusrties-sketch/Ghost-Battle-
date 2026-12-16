@@ -7,6 +7,9 @@ extends CanvasLayer
 ## can take seconds when the driver's shader cache is cold).
 
 const NAME := &"LoadingCover"
+const INTRO_VIDEO := "res://art/branding/ghost_battle_intro.ogv"
+
+signal intro_finished
 const TIPS := ["TIP_SLIDE", "TIP_DOUBLE_JUMP", "TIP_MANTLE", "TIP_PADS", "TIP_SCOPE", "TIP_POWER",
 		"TIP_GRENADE", "TIP_CTF", "TIP_BOTS"]
 const TIP_SECONDS := 6.0
@@ -14,6 +17,9 @@ const TIP_SECONDS := 6.0
 const PRELOAD_SHARE := 0.3
 
 var _art := TextureRect.new()
+var _video_player: VideoStreamPlayer
+var _intro_done := true
+var _video_elapsed := 0.0
 var _deco := _Deco.new()
 var _mode := UiStyle.label("")
 var _map := UiStyle.label("", &"HeaderLabel")
@@ -44,6 +50,19 @@ func _init() -> void:
 	_art.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_art.modulate = Color(0.62, 0.68, 0.75)
 	root.add_child(_art)
+	if ResourceLoader.exists(INTRO_VIDEO):
+		var stream := load(INTRO_VIDEO) as VideoStream
+		if stream != null:
+			_video_player = VideoStreamPlayer.new()
+			_video_player.stream = stream
+			_video_player.expand = true
+			_video_player.set_anchors_preset(Control.PRESET_FULL_RECT)
+			_video_player.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			root.add_child(_video_player)
+			_art.visible = false
+			_intro_done = false
+			_video_player.finished.connect(_on_intro_finished)
+			_video_player.play()
 	root.add_child(_shade(Vector2(0, 0), Vector2(0, 1), [0.0, 0.45, 1.0], [0.25, 0.35, 0.97]))  # top to bottom
 	root.add_child(_shade(Vector2(0, 0), Vector2(1, 0), [0.0, 0.6], [0.75, 0.0]))  # left to right
 	_deco.cover = self
@@ -115,6 +134,22 @@ func _init() -> void:
 		show_config(MatchConfig.pending)
 
 
+func _on_intro_finished() -> void:
+	if _intro_done:
+		return
+	_intro_done = true
+	if _video_player != null:
+		_video_player.stop()
+		_video_player.visible = false
+	_art.visible = true
+	intro_finished.emit()
+
+
+func wait_for_intro() -> void:
+	if not _intro_done:
+		await intro_finished
+
+
 ## The map and mode being loaded.
 func show_config(config: MatchConfig) -> void:
 	var info: Dictionary = Maps.LIST.get(config.map, {})
@@ -142,6 +177,10 @@ func show_slow_note() -> void:
 
 func _process(delta: float) -> void:
 	_time += delta
+	if not _intro_done:
+		_video_elapsed += delta
+		if _video_elapsed > 11.5:
+			_on_intro_finished()
 	# Ease towards the target, never quite resting short of it.
 	_shown = minf(_target, _shown + maxf((_target - _shown) * delta * 6.0, delta * 0.05))
 	_percent.text = "%d%%" % floori(_shown * 100.0)
