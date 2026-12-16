@@ -10,7 +10,8 @@ config_version=5
 
 [application]
 
-config/name="IONFALL"
+application/boot_splash/show_image=false
+config/name="GHOST BATTLE"
 config/version="1.0.0"
 run/main_scene="res://core/boot.tscn"
 run/flush_stdout_on_print=true
