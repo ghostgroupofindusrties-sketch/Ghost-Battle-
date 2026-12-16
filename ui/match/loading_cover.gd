@@ -14,6 +14,7 @@ const TIP_SECONDS := 6.0
 const PRELOAD_SHARE := 0.3
 
 var _art := TextureRect.new()
+var _brand_video := VideoStreamPlayer.new()
 var _deco := _Deco.new()
 var _mode := UiStyle.label("")
 var _map := UiStyle.label("", &"HeaderLabel")
@@ -44,6 +45,15 @@ func _init() -> void:
 	_art.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_art.modulate = Color(0.62, 0.68, 0.75)
 	root.add_child(_art)
+	_brand_video.name = "GhostBattleLoadingVideo"
+	_brand_video.stream = load("res://art/branding/ghost_battle_intro.ogv")
+	_brand_video.expand = true
+	_brand_video.modulate = Color(1, 1, 1, 0.72)
+	_brand_video.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	root.add_child(_brand_video)
+	_fit_brand_video()
+	get_viewport().size_changed.connect(_fit_brand_video)
+	_brand_video.play()
 	root.add_child(_shade(Vector2(0, 0), Vector2(0, 1), [0.0, 0.45, 1.0], [0.25, 0.35, 0.97]))  # top to bottom
 	root.add_child(_shade(Vector2(0, 0), Vector2(1, 0), [0.0, 0.6], [0.75, 0.0]))  # left to right
 	_deco.cover = self
@@ -153,6 +163,17 @@ func _process(delta: float) -> void:
 		_tip_index = (_tip_index + 1) % TIPS.size()
 		_show_tip()
 	_deco.queue_redraw()
+
+
+func _fit_brand_video() -> void:
+	var viewport_size := get_viewport().get_visible_rect().size
+	if viewport_size.x <= 0.0 or viewport_size.y <= 0.0:
+		return
+	var fitted := Vector2(viewport_size.x, viewport_size.x * 9.0 / 16.0)
+	if fitted.y > viewport_size.y:
+		fitted = Vector2(viewport_size.y * 16.0 / 9.0, viewport_size.y)
+	_brand_video.position = (viewport_size - fitted) * 0.5
+	_brand_video.size = fitted
 
 
 func _show_tip() -> void:
