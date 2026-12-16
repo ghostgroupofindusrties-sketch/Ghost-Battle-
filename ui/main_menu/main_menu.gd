@@ -58,7 +58,7 @@ var _online_error: String = ""
 var _listing: bool = false
 var _profile_panel := ProfilePanel.new()
 var _settings := SettingsMenu.new()
-var _quit_panel: Control  ## "Quit IONFALL?", from Back on the home page
+var _quit_panel: Control  ## "Quit GHOST BATTLE?", from Back on the home page
 var _update_notice: UpdateNotice
 
 
@@ -168,7 +168,7 @@ func _build_home() -> void:
 	var spacer := Control.new()
 	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	column.add_child(spacer)
-	var title := UiStyle.label("MENU_TITLE", &"TitleLabel")
+	var title := UiStyle.label("GHOST BATTLE", &"TitleLabel")
 	title.name = "Title"
 	title.add_theme_font_size_override("font_size", 112)
 	column.add_child(title)
