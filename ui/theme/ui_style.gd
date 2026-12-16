@@ -1,5 +1,5 @@
 extends Node
-## IONFALL's look (autoload `UiStyle`): palette, fonts and the project-wide
+## GHOST BATTLE's tactical visual system (autoload `UiStyle`): palette, fonts and the project-wide
 ## Theme applied to the root window, so every Control inherits it. Built in
 ## code so colours and shapes live in one place. Also gives every Button a
 ## hover tick and a press click (UI bus).
@@ -9,18 +9,18 @@ extends Node
 ## "HudPanel".
 
 # --- Palette ---
-const BG := Color("070b12")
-const PANEL := Color(0.04, 0.07, 0.11, 0.9)
-const PANEL_LIGHT := Color(0.08, 0.12, 0.18, 0.92)
-const LINE := Color(0.31, 0.89, 1.0, 0.22)
-const ACCENT := Color("4fe3ff")
-const ACCENT_DEEP := Color("1b8fb0")
-const WARN := Color("ff9a3c")
+const BG := Color("08090c")
+const PANEL := Color(0.055, 0.045, 0.05, 0.94)
+const PANEL_LIGHT := Color(0.12, 0.075, 0.08, 0.96)
+const LINE := Color(1.0, 0.16, 0.20, 0.30)
+const ACCENT := Color("ed2939")
+const ACCENT_DEEP := Color("8e1422")
+const WARN := Color("ffb347")
 const DANGER := Color("ff4d5e")
 const GOOD := Color("5cf2a0")
 const TEXT := Color("e6f1fa")
 const TEXT_DIM := Color("8aa0b4")
-const SHIELD := Color("4fe3ff")
+const SHIELD := Color("ed2939")
 const HEALTH := Color("f2f6fa")
 
 const SKEW := 0.18  ## parallelogram slant of buttons and tabs
