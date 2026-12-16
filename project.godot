@@ -17,6 +17,8 @@ run/flush_stdout_on_print=true
 config/quit_on_go_back=false
 config/features=PackedStringArray("4.7", "Mobile")
 config/icon="res://art/branding/ghost_battle_icon_512.png"
+boot_splash/show_image=false
+boot_splash/show_logo=false
 config/project_settings_override="user://renderer.cfg"
 
 [autoload]
