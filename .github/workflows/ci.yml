@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, ghost-battle-rebrand]
     tags: ["v*"]
   pull_request:
   workflow_dispatch:
@@ -29,6 +29,14 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
+      - name: Restore supplied Ghost Battle branding assets
+        run: |
+          set -euo pipefail
+          test -f ghost_battle_branding_assets.zip
+          unzip -o ghost_battle_branding_assets.zip -d .
+          test -f art/branding/ghost_battle_icon_512.png
+          test -f art/branding/ghost_battle_icon_432.png
+          test -f art/branding/ghost_battle_intro.ogv
       - uses: ./.github/actions/godot-project
         with:
           native: linux
@@ -49,6 +57,14 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
+      - name: Restore supplied Ghost Battle branding assets
+        run: |
+          set -euo pipefail
+          test -f ghost_battle_branding_assets.zip
+          unzip -o ghost_battle_branding_assets.zip -d .
+          test -f art/branding/ghost_battle_icon_512.png
+          test -f art/branding/ghost_battle_icon_432.png
+          test -f art/branding/ghost_battle_intro.ogv
       - uses: ./.github/actions/godot-project
         with:
           native: linux windows
@@ -119,10 +135,10 @@ jobs:
       # Builds are ~280 MB, so they're kept only for manual runs; every push
       # still builds and checks them.
       - name: Upload builds
-        if: github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/ghost-battle-rebrand'
         uses: actions/upload-artifact@v7
         with:
-          name: ionfall-${{ github.run_number }}-desktop
+          name: ghost-battle-${{ github.run_number }}-desktop
           path: build/
           retention-days: 3  # ~280 MB per run; 14 days hit the storage quota in M4
 
@@ -133,6 +149,14 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
+      - name: Restore supplied Ghost Battle branding assets
+        run: |
+          set -euo pipefail
+          test -f ghost_battle_branding_assets.zip
+          unzip -o ghost_battle_branding_assets.zip -d .
+          test -f art/branding/ghost_battle_icon_512.png
+          test -f art/branding/ghost_battle_icon_432.png
+          test -f art/branding/ghost_battle_intro.ogv
 
       # Godot reads JAVA_HOME when it first creates its editor settings (import step).
       - name: Set up JDK 17
@@ -183,15 +207,15 @@ jobs:
           fi
           python3 tools/write_build_info.py --platform android --arch arm64 --config $CONFIG
           mkdir -p build/android
-          timeout 1800 godot --headless --install-android-build-template --export-$CONFIG "Android" build/android/ionfall.apk 2>&1 | tee export.log
+          timeout 1800 godot --headless --install-android-build-template --export-$CONFIG "Android" build/android/ghost-battle.apk 2>&1 | tee export.log
           if grep -q "ERROR" export.log; then echo "::error::Android export logged errors"; exit 1; fi
           rm -f "$RUNNER_TEMP/upload.jks"
-          test -f build/android/ionfall.apk
-          unzip -l build/android/ionfall.apk | grep -q "lib/arm64-v8a/libionfall_native"
-          bash tools/check_16kb.sh build/android/ionfall.apk
+          test -f build/android/ghost-battle.apk
+          unzip -l build/android/ghost-battle.apk | grep -q "lib/arm64-v8a/libionfall_native"
+          bash tools/check_16kb.sh build/android/ghost-battle.apk
           if [ "$CONFIG" = release ]; then
             mkdir -p dist
-            cp build/android/ionfall.apk "dist/ionfall-$VERSION-android-arm64.apk"
+            cp build/android/ghost-battle.apk "dist/ghost-battle-$VERSION-android-arm64.apk"
           elif [[ "$GITHUB_REF" == refs/tags/v* ]]; then
             echo "::warning::No Android upload key secrets: the release has no APK"
           fi
@@ -205,10 +229,10 @@ jobs:
           retention-days: 1
 
       - name: Upload builds
-        if: github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/ghost-battle-rebrand'
         uses: actions/upload-artifact@v7
         with:
-          name: ionfall-${{ github.run_number }}-android
+          name: ghost-battle-${{ github.run_number }}-android
           path: build/android/
           retention-days: 3
 
