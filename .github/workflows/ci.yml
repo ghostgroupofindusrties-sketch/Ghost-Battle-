@@ -135,10 +135,10 @@ jobs:
       # Builds are ~280 MB, so they're kept only for manual runs; every push
       # still builds and checks them.
       - name: Upload builds
-        if: github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/ghost-battle-rebrand'
         uses: actions/upload-artifact@v7
         with:
-          name: ionfall-${{ github.run_number }}-desktop
+          name: ghost-battle-${{ github.run_number }}-desktop
           path: build/
           retention-days: 3  # ~280 MB per run; 14 days hit the storage quota in M4
 
@@ -215,7 +215,7 @@ jobs:
           bash tools/check_16kb.sh build/android/ghost-battle.apk
           if [ "$CONFIG" = release ]; then
             mkdir -p dist
-            cp build/android/ionfall.apk "dist/ghost-battle-$VERSION-android-arm64.apk"
+            cp build/android/ghost-battle.apk "dist/ghost-battle-$VERSION-android-arm64.apk"
           elif [[ "$GITHUB_REF" == refs/tags/v* ]]; then
             echo "::warning::No Android upload key secrets: the release has no APK"
           fi
@@ -229,7 +229,7 @@ jobs:
           retention-days: 1
 
       - name: Upload builds
-        if: github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/ghost-battle-rebrand'
         uses: actions/upload-artifact@v7
         with:
           name: ghost-battle-${{ github.run_number }}-android
