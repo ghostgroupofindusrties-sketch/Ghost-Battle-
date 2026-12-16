@@ -1,5 +1,5 @@
 extends Node
-## IONFALL's look (autoload `UiStyle`): palette, fonts and the project-wide
+## GHOST BATTLE's look (autoload `UiStyle`): palette, fonts and the project-wide
 ## Theme applied to the root window, so every Control inherits it. Built in
 ## code so colours and shapes live in one place. Also gives every Button a
 ## hover tick and a press click (UI bus).
@@ -12,10 +12,10 @@ extends Node
 const BG := Color("070b12")
 const PANEL := Color(0.04, 0.07, 0.11, 0.9)
 const PANEL_LIGHT := Color(0.08, 0.12, 0.18, 0.92)
-const LINE := Color(0.31, 0.89, 1.0, 0.22)
-const ACCENT := Color("4fe3ff")
-const ACCENT_DEEP := Color("1b8fb0")
-const WARN := Color("ff9a3c")
+const LINE := Color(1.0, 0.12, 0.16, 0.24)
+const ACCENT := Color("ff3038")
+const ACCENT_DEEP := Color("a90e1b")
+const WARN := Color("ffad42")
 const DANGER := Color("ff4d5e")
 const GOOD := Color("5cf2a0")
 const TEXT := Color("e6f1fa")
