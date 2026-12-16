@@ -51,9 +51,6 @@ func _init() -> void:
 	_brand_video.modulate = Color(1, 1, 1, 0.72)
 	_brand_video.set_anchors_preset(Control.PRESET_TOP_LEFT)
 	root.add_child(_brand_video)
-	_fit_brand_video()
-	get_viewport().size_changed.connect(_fit_brand_video)
-	_brand_video.play()
 	root.add_child(_shade(Vector2(0, 0), Vector2(0, 1), [0.0, 0.45, 1.0], [0.25, 0.35, 0.97]))  # top to bottom
 	root.add_child(_shade(Vector2(0, 0), Vector2(1, 0), [0.0, 0.6], [0.75, 0.0]))  # left to right
 	_deco.cover = self
@@ -126,6 +123,13 @@ func _init() -> void:
 
 
 ## The map and mode being loaded.
+func _ready() -> void:
+	get_viewport().size_changed.connect(_fit_brand_video)
+	_fit_brand_video()
+	if _brand_video.stream != null:
+		_brand_video.play()
+
+
 func show_config(config: MatchConfig) -> void:
 	var info: Dictionary = Maps.LIST.get(config.map, {})
 	_map.text = tr(info.get("name", config.map)).to_upper()
