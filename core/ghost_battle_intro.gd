@@ -29,6 +29,9 @@ func _ready() -> void:
 	_fallback.wait_time = 11.0
 	_fallback.timeout.connect(_open_menu)
 	add_child(_fallback)
+	if not ResourceLoader.exists(VIDEO_PATH):
+		_open_menu()
+		return
 	var stream := load(VIDEO_PATH)
 	if stream == null:
 		_open_menu()
@@ -36,8 +39,6 @@ func _ready() -> void:
 	_video.stream = stream
 	_video.play()
 	_fallback.start()
-	if not _video.is_playing():
-		_open_menu()
 
 
 func _fit_video() -> void:
