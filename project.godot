@@ -10,13 +10,13 @@ config_version=5
 
 [application]
 
-config/name="IONFALL"
+config/name="GHOST BATTLE"
 config/version="1.0.0"
 run/main_scene="res://core/boot.tscn"
 run/flush_stdout_on_print=true
 config/quit_on_go_back=false
 config/features=PackedStringArray("4.7", "Mobile")
-config/icon="res://icon.svg"
+config/icon="res://art/branding/ghost_battle_icon_512.png"
 config/project_settings_override="user://renderer.cfg"
 
 [autoload]
