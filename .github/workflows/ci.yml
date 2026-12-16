@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, ghost-battle-rebrand]
     tags: ["v*"]
   pull_request:
   workflow_dispatch:
@@ -183,7 +183,7 @@ jobs:
           fi
           python3 tools/write_build_info.py --platform android --arch arm64 --config $CONFIG
           mkdir -p build/android
-          timeout 1800 godot --headless --install-android-build-template --export-$CONFIG "Android" build/android/ionfall.apk 2>&1 | tee export.log
+          timeout 1800 godot --headless --install-android-build-template --export-$CONFIG "Android" build/android/ghost-battle.apk 2>&1 | tee export.log
           if grep -q "ERROR" export.log; then echo "::error::Android export logged errors"; exit 1; fi
           rm -f "$RUNNER_TEMP/upload.jks"
           test -f build/android/ionfall.apk
@@ -191,7 +191,7 @@ jobs:
           bash tools/check_16kb.sh build/android/ionfall.apk
           if [ "$CONFIG" = release ]; then
             mkdir -p dist
-            cp build/android/ionfall.apk "dist/ionfall-$VERSION-android-arm64.apk"
+            cp build/android/ionfall.apk "dist/ghost-battle-$VERSION-android-arm64.apk"
           elif [[ "$GITHUB_REF" == refs/tags/v* ]]; then
             echo "::warning::No Android upload key secrets: the release has no APK"
           fi
@@ -208,7 +208,7 @@ jobs:
         if: github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@v7
         with:
-          name: ionfall-${{ github.run_number }}-android
+          name: ghost-battle-${{ github.run_number }}-android
           path: build/android/
           retention-days: 3
 
